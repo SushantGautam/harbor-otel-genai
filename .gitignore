@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+jobs/
+jobs-run.log
+hv-demo.log
+dist/
+.ruff_cache/
+*.log

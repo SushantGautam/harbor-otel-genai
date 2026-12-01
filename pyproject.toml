@@ -1,0 +1,33 @@
+[project]
+name = "harbor-otel-genai"
+version = "0.1.0"
+description = "Harbor plugin: push Terminal-Bench / Harbor trial trajectories to any OTLP endpoint as OpenTelemetry GenAI-semconv spans."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Sushant Gautam" }]
+keywords = ["harbor", "terminal-bench", "opentelemetry", "genai", "agent-tracing", "simpleaudit"]
+dependencies = ["harbor>=0.26"]
+
+[project.urls]
+Homepage = "https://github.com/SushantGautam/harbor-otel-genai"
+Issues = "https://github.com/SushantGautam/harbor-otel-genai/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "simpleaudit[tracing]>=0.8.1"]
+
+[project.entry-points."harbor.plugins"]
+otel-genai = "harbor_otel_genai.plugin:OtelGenAIPlugin"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/harbor_otel_genai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
